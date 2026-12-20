@@ -1,0 +1,15 @@
+export const products = [
+  { id: 1, name: 'Sony WH-1000XM5', category: 'Audio', brand: 'Sony', price: 299, oldPrice: 349, rating: 4.9, reviews: 128, badge: 'Bestseller', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85', available: true, popularity: 100 },
+  { id: 2, name: 'Apple Watch Series 9', category: 'Wearables', brand: 'Apple', price: 329, oldPrice: null, rating: 4.8, reviews: 94, badge: 'New', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85', available: true, popularity: 96 },
+  { id: 3, name: 'JBL Flip 6', category: 'Audio', brand: 'JBL', price: 89, oldPrice: 109, rating: 4.7, reviews: 211, badge: 'Sale', image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85', available: true, popularity: 92 },
+  { id: 4, name: 'Sony Alpha 7 IV', category: 'Photo', brand: 'Sony', price: 1899, oldPrice: null, rating: 4.9, reviews: 46, badge: 'Pro', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85', available: true, popularity: 88 },
+  { id: 5, name: 'Logitech MX Keys', category: 'Accessories', brand: 'Logitech', price: 74, oldPrice: null, rating: 4.8, reviews: 73, badge: null, image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85', available: true, popularity: 84 },
+  { id: 6, name: 'Philips Hue Go', category: 'Smart home', brand: 'Philips', price: 54, oldPrice: 62, rating: 4.6, reviews: 52, badge: 'Sale', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85', available: false, popularity: 76 },
+  { id: 7, name: 'Samsung Galaxy S24', category: 'Smartphones', brand: 'Samsung', price: 799, oldPrice: null, rating: 4.7, reviews: 117, badge: 'New', image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85', available: true, popularity: 90 },
+  { id: 8, name: 'MacBook Air 13 M3', category: 'Laptops', brand: 'Apple', price: 1199, oldPrice: 1299, rating: 4.9, reviews: 65, badge: 'Bestseller', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85', available: true, popularity: 98 },
+  { id: 9, name: 'AirPods Pro 2', category: 'Audio', brand: 'Apple', price: 249, oldPrice: null, rating: 4.8, reviews: 184, badge: null, image: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=900&q=85', available: true, popularity: 94 },
+  { id: 10, name: 'Galaxy Watch 6', category: 'Wearables', brand: 'Samsung', price: 219, oldPrice: 249, rating: 4.5, reviews: 38, badge: 'Sale', image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85', available: false, popularity: 72 }
+];
+
+export const categories = ['All', 'Audio', 'Wearables', 'Photo', 'Accessories', 'Smart home', 'Smartphones', 'Laptops'];
+export const brands = ['Sony', 'Apple', 'Samsung', 'JBL', 'Logitech', 'Philips'];

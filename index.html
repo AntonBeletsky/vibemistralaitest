@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="FORM — современный каталог техники и аксессуаров с удобными фильтрами.">
-  <title>FORM — каталог техники</title>
+  <meta name="description" content="FORM — a modern tech and accessories catalog with convenient filters.">
+  <title>FORM — Tech catalog</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,24 +226,24 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#" aria-label="FORM — на главную"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a>
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a class="active" href="#catalog">Каталог</a>
-        <a href="#catalog">Новинки</a>
-        <a href="#catalog">Подборки</a>
-        <a href="#footer">О нас</a>
+      <a class="brand" href="#" aria-label="FORM — Home"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#catalog">Catalog</a>
+        <a href="#catalog">New arrivals</a>
+        <a href="#catalog">Collections</a>
+        <a href="#footer">About us</a>
       </nav>
       <div class="header-actions">
-        <button class="icon-button" type="button" aria-label="Поиск" id="searchToggle" data-bs-toggle="collapse" data-bs-target="#searchPanel" aria-expanded="false" aria-controls="searchPanel"><svg class="icon"><use href="#i-search"></use></svg></button>
-        <button class="icon-button" type="button" aria-label="Корзина"><svg class="icon"><use href="#i-cart"></use></svg><span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-button" type="button" aria-label="Search" id="searchToggle" data-bs-toggle="collapse" data-bs-target="#searchPanel" aria-expanded="false" aria-controls="searchPanel"><svg class="icon"><use href="#i-search"></use></svg></button>
+        <button class="icon-button" type="button" aria-label="Cart"><svg class="icon"><use href="#i-cart"></use></svg><span class="cart-count" id="cartCount">0</span></button>
       </div>
     </div>
     <div class="collapse search-panel" id="searchPanel">
       <div class="container py-3">
         <div class="search-box">
           <svg class="icon"><use href="#i-search"></use></svg>
-          <input type="search" id="searchInput" placeholder="Название, бренд или категория" aria-label="Поиск товаров" autocomplete="off">
-          <button class="search-clear" type="button" id="searchClear" aria-label="Очистить поиск">×</button>
+          <input type="search" id="searchInput" placeholder="Product, brand or category" aria-label="Search products" autocomplete="off">
+          <button class="search-clear" type="button" id="searchClear" aria-label="Clear search">×</button>
         </div>
       </div>
     </div>
@@ -253,13 +253,13 @@
     <section class="hero">
       <div class="container">
         <div class="hero-card">
-          <div class="hero-eyebrow">Новая коллекция 2026</div>
-          <h1>Технологии для твоего ритма жизни</h1>
-          <p>Отбираем функциональные устройства, которые работают красиво, служат долго и гармонично вписываются в повседневность.</p>
+          <div class="hero-eyebrow">New collection 2026</div>
+          <h1>Technology for your everyday life</h1>
+          <p>We select functional devices that work beautifully, last long and fit effortlessly into your daily routine.</p>
           <div class="hero-stats">
-            <div class="hero-stat"><strong>120+</strong><span>товаров в каталоге</span></div>
-            <div class="hero-stat"><strong>4.9</strong><span>средняя оценка</span></div>
-            <div class="hero-stat"><strong>24 ч</strong><span>доставка по городу</span></div>
+            <div class="hero-stat"><strong>120+</strong><span>products in catalog</span></div>
+            <div class="hero-stat"><strong>4.9</strong><span>average rating</span></div>
+            <div class="hero-stat"><strong>24 h</strong><span>delivery in your city</span></div>
           </div>
         </div>
       </div>
@@ -268,35 +268,35 @@
     <div class="container pb-4" id="catalog">
       <div class="row g-4">
         <aside class="col-lg-3">
-          <button class="btn-outline-brand w-100 mb-3 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel" aria-expanded="false" aria-controls="filtersPanel"><svg class="icon"><use href="#i-sliders"></use></svg>Фильтры</button>
+          <button class="btn-outline-brand w-100 mb-3 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel" aria-expanded="false" aria-controls="filtersPanel"><svg class="icon"><use href="#i-sliders"></use></svg>Filters</button>
           <div class="collapse d-lg-block" id="filtersPanel">
             <form class="filter-card" id="filtersForm">
-              <div class="filter-heading"><h2>Фильтры</h2><button class="text-button" type="button" id="resetFilters">Сбросить</button></div>
+              <div class="filter-heading"><h2>Filters</h2><button class="text-button" type="button" id="resetFilters">Reset</button></div>
               <div class="filter-group">
-                <span class="filter-label">Категория</span>
+                <span class="filter-label">Category</span>
                 <div class="filter-chips" id="categoryFilters">
-                  <button class="filter-chip active" type="button" data-category="Все">Все <span class="chip-count">10</span></button>
-                  <button class="filter-chip" type="button" data-category="Аудио">Аудио <span class="chip-count">3</span></button>
+                  <button class="filter-chip active" type="button" data-category="All">All <span class="chip-count">10</span></button>
+                  <button class="filter-chip" type="button" data-category="Audio">Audio <span class="chip-count">3</span></button>
                   <button class="filter-chip" type="button" data-category="Wearables">Wearables <span class="chip-count">2</span></button>
-                  <button class="filter-chip" type="button" data-category="Фото">Фото <span class="chip-count">1</span></button>
-                  <button class="filter-chip" type="button" data-category="Аксессуары">Аксессуары <span class="chip-count">1</span></button>
-                  <button class="filter-chip" type="button" data-category="Умный дом">Умный дом <span class="chip-count">1</span></button>
-                  <button class="filter-chip" type="button" data-category="Смартфоны">Смартфоны <span class="chip-count">1</span></button>
-                  <button class="filter-chip" type="button" data-category="Ноутбуки">Ноутбуки <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Photo">Photo <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Accessories">Accessories <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Smart home">Smart home <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Smartphones">Smartphones <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Laptops">Laptops <span class="chip-count">1</span></button>
                 </div>
               </div>
               <div class="filter-group">
-                <span class="filter-label">Цена, ₽</span>
-                <div class="price-values"><output class="price-value" id="priceMinValue" for="priceMin">0 ₽</output><span class="price-separator">—</span><output class="price-value" id="priceMaxValue" for="priceMax">200 000 ₽</output></div>
+                <span class="filter-label">Price, €</span>
+                <div class="price-values"><output class="price-value" id="priceMinValue" for="priceMin">€0</output><span class="price-separator">—</span><output class="price-value" id="priceMaxValue" for="priceMax">€2,000</output></div>
                 <div class="dual-range" id="priceRange">
                   <div class="range-track"><div class="range-fill" id="priceFill"></div></div>
-                  <input type="range" id="priceMin" min="0" max="200000" step="1000" value="0" aria-label="Минимальная цена">
-                  <input type="range" id="priceMax" min="0" max="200000" step="1000" value="200000" aria-label="Максимальная цена">
+                  <input type="range" id="priceMin" min="0" max="2000" step="10" value="0" aria-label="Minimum price">
+                  <input type="range" id="priceMax" min="0" max="2000" step="10" value="2000" aria-label="Maximum price">
                 </div>
-                <div class="range-limits"><span>0 ₽</span><span>200 000 ₽</span></div>
+                <div class="range-limits"><span>€0</span><span>€2,000</span></div>
               </div>
               <div class="filter-group">
-                <span class="filter-label">Бренд</span>
+                <span class="filter-label">Brand</span>
                 <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandSony" value="Sony"><label class="form-check-label" for="brandSony">Sony</label></div><span class="check-count">2</span></div>
                 <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandApple" value="Apple"><label class="form-check-label" for="brandApple">Apple</label></div><span class="check-count">3</span></div>
                 <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandSamsung" value="Samsung"><label class="form-check-label" for="brandSamsung">Samsung</label></div><span class="check-count">2</span></div>
@@ -305,64 +305,64 @@
                 <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandPhilips" value="Philips"><label class="form-check-label" for="brandPhilips">Philips</label></div><span class="check-count">1</span></div>
               </div>
               <div class="filter-group">
-                <span class="filter-label">Рейтинг</span>
+                <span class="filter-label">Rating</span>
                 <div class="rating-options" id="ratingFilters">
-                  <button class="rating-button active" type="button" data-rating="0">Все</button>
+                  <button class="rating-button active" type="button" data-rating="0">All</button>
                   <button class="rating-button" type="button" data-rating="4.5"><span>★</span> 4.5+</button>
                   <button class="rating-button" type="button" data-rating="4.8"><span>★</span> 4.8+</button>
                 </div>
               </div>
               <div class="filter-group">
-                <div class="check-row"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="availableOnly"><label class="form-check-label" for="availableOnly">Только в наличии</label></div></div>
+                <div class="check-row"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="availableOnly"><label class="form-check-label" for="availableOnly">In stock only</label></div></div>
               </div>
-              <div class="filter-actions"><button class="btn-brand" type="submit">Показать товары<svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+              <div class="filter-actions"><button class="btn-brand" type="submit">Show products<svg class="icon"><use href="#i-arrow"></use></svg></button></div>
             </form>
           </div>
         </aside>
 
-        <section class="col-lg-9" aria-label="Каталог товаров">
+        <section class="col-lg-9" aria-label="Product catalog">
           <div class="catalog-toolbar">
-            <div class="catalog-title"><h2>Каталог</h2><p id="resultCount" aria-live="polite">10 товаров</p></div>
+            <div class="catalog-title"><h2>Catalog</h2><p id="resultCount" aria-live="polite">10 products</p></div>
             <div class="toolbar-actions">
-              <label class="sort-control">Сортировка<select class="form-select" id="sortProducts" aria-label="Сортировка товаров"><option value="popular">По популярности</option><option value="priceAsc">Сначала дешёвые</option><option value="priceDesc">Сначала дорогие</option><option value="rating">По рейтингу</option></select></label>
-              <div class="view-toggle" role="group" aria-label="Вид каталога">
-                <button class="view-button active" type="button" data-view="grid" aria-label="Показать сеткой" aria-pressed="true"><svg class="icon"><use href="#i-grid"></use></svg></button>
-                <button class="view-button" type="button" data-view="list" aria-label="Показать списком" aria-pressed="false"><svg class="icon"><use href="#i-list"></use></svg></button>
+              <label class="sort-control">Sort by<select class="form-select" id="sortProducts" aria-label="Sort products"><option value="popular">Most popular</option><option value="priceAsc">Price: low to high</option><option value="priceDesc">Price: high to low</option><option value="rating">Highest rated</option></select></label>
+              <div class="view-toggle" role="group" aria-label="Catalog view">
+                <button class="view-button active" type="button" data-view="grid" aria-label="Grid view" aria-pressed="true"><svg class="icon"><use href="#i-grid"></use></svg></button>
+                <button class="view-button" type="button" data-view="list" aria-label="List view" aria-pressed="false"><svg class="icon"><use href="#i-list"></use></svg></button>
               </div>
             </div>
           </div>
           <div class="row g-4" id="productGrid"></div>
-          <div class="empty-state d-none" id="emptyState"><svg class="icon"><use href="#i-search"></use></svg><h3>Ничего не найдено</h3><p>Попробуйте изменить параметры фильтра или поиск.</p><button class="btn-outline-brand" type="button" id="emptyReset">Сбросить фильтры</button></div>
-          <nav class="pagination-wrap d-none" id="pagination" aria-label="Страницы каталога"><ul class="pagination" id="paginationList"></ul></nav>
+          <div class="empty-state d-none" id="emptyState"><svg class="icon"><use href="#i-search"></use></svg><h3>Nothing found</h3><p>Try changing the filters or search.</p><button class="btn-outline-brand" type="button" id="emptyReset">Reset filters</button></div>
+          <nav class="pagination-wrap d-none" id="pagination" aria-label="Catalog pages"><ul class="pagination" id="paginationList"></ul></nav>
         </section>
       </div>
     </div>
   </main>
 
   <footer class="site-footer" id="footer">
-    <div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a><span>© 2026 FORM. Технологии с заботой о деталях.</span><span>Доставка · Гарантия · Поддержка</span></div>
+    <div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a><span>© 2026 FORM. Technology with attention to detail.</span><span>Delivery · Warranty · Support</span></div>
   </footer>
 
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div class="toast app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"><svg class="icon"><use href="#i-check"></use></svg><span id="toastText">Товар добавлен в корзину</span></div></div>
+    <div class="toast app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"><svg class="icon"><use href="#i-check"></use></svg><span id="toastText">Product added to cart</span></div></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const products = [
-      { id: 1, name: "Sony WH-1000XM5", category: "Аудио", brand: "Sony", price: 29990, oldPrice: 34990, rating: 4.9, reviews: 128, badge: "Хит", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", available: true, popularity: 100 },
-      { id: 2, name: "Apple Watch Series 9", category: "Wearables", brand: "Apple", price: 32990, oldPrice: null, rating: 4.8, reviews: 94, badge: "Новинка", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85", available: true, popularity: 96 },
-      { id: 3, name: "JBL Flip 6", category: "Аудио", brand: "JBL", price: 8990, oldPrice: 10990, rating: 4.7, reviews: 211, badge: "Sale", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85", available: true, popularity: 92 },
-      { id: 4, name: "Sony Alpha 7 IV", category: "Фото", brand: "Sony", price: 189990, oldPrice: null, rating: 4.9, reviews: 46, badge: "Про", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85", available: true, popularity: 88 },
-      { id: 5, name: "Logitech MX Keys", category: "Аксессуары", brand: "Logitech", price: 7490, oldPrice: null, rating: 4.8, reviews: 73, badge: null, image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85", available: true, popularity: 84 },
-      { id: 6, name: "Philips Hue Go", category: "Умный дом", brand: "Philips", price: 5490, oldPrice: 6290, rating: 4.6, reviews: 52, badge: "Sale", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85", available: false, popularity: 76 },
-      { id: 7, name: "Samsung Galaxy S24", category: "Смартфоны", brand: "Samsung", price: 79990, oldPrice: null, rating: 4.7, reviews: 117, badge: "Новинка", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85", available: true, popularity: 90 },
-      { id: 8, name: "MacBook Air 13 M3", category: "Ноутбуки", brand: "Apple", price: 119990, oldPrice: 129990, rating: 4.9, reviews: 65, badge: "Хит", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85", available: true, popularity: 98 },
-      { id: 9, name: "AirPods Pro 2", category: "Аудио", brand: "Apple", price: 24990, oldPrice: null, rating: 4.8, reviews: 184, badge: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=900&q=85", available: true, popularity: 94 },
-      { id: 10, name: "Galaxy Watch 6", category: "Wearables", brand: "Samsung", price: 21990, oldPrice: 24990, rating: 4.5, reviews: 38, badge: "Sale", image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85", available: false, popularity: 72 }
+      { id: 1, name: "Sony WH-1000XM5", category: "Audio", brand: "Sony", price: 299, oldPrice: 349, rating: 4.9, reviews: 128, badge: "Bestseller", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", available: true, popularity: 100 },
+      { id: 2, name: "Apple Watch Series 9", category: "Wearables", brand: "Apple", price: 329, oldPrice: null, rating: 4.8, reviews: 94, badge: "New", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85", available: true, popularity: 96 },
+      { id: 3, name: "JBL Flip 6", category: "Audio", brand: "JBL", price: 89, oldPrice: 109, rating: 4.7, reviews: 211, badge: "Sale", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85", available: true, popularity: 92 },
+      { id: 4, name: "Sony Alpha 7 IV", category: "Photo", brand: "Sony", price: 1899, oldPrice: null, rating: 4.9, reviews: 46, badge: "Pro", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85", available: true, popularity: 88 },
+      { id: 5, name: "Logitech MX Keys", category: "Accessories", brand: "Logitech", price: 74, oldPrice: null, rating: 4.8, reviews: 73, badge: null, image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85", available: true, popularity: 84 },
+      { id: 6, name: "Philips Hue Go", category: "Smart home", brand: "Philips", price: 54, oldPrice: 62, rating: 4.6, reviews: 52, badge: "Sale", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85", available: false, popularity: 76 },
+      { id: 7, name: "Samsung Galaxy S24", category: "Smartphones", brand: "Samsung", price: 799, oldPrice: null, rating: 4.7, reviews: 117, badge: "New", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85", available: true, popularity: 90 },
+      { id: 8, name: "MacBook Air 13 M3", category: "Laptops", brand: "Apple", price: 1199, oldPrice: 1299, rating: 4.9, reviews: 65, badge: "Bestseller", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85", available: true, popularity: 98 },
+      { id: 9, name: "AirPods Pro 2", category: "Audio", brand: "Apple", price: 249, oldPrice: null, rating: 4.8, reviews: 184, badge: null, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=900&q=85", available: true, popularity: 94 },
+      { id: 10, name: "Galaxy Watch 6", category: "Wearables", brand: "Samsung", price: 219, oldPrice: 249, rating: 4.5, reviews: 38, badge: "Sale", image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85", available: false, popularity: 72 }
     ];
 
-    const state = { category: "Все", brands: new Set(), minPrice: 0, maxPrice: 200000, rating: 0, availableOnly: false, sort: "popular", query: "", page: 1, perPage: 6, view: "grid" };
+    const state = { category: "All", brands: new Set(), minPrice: 0, maxPrice: 2000, rating: 0, availableOnly: false, sort: "popular", query: "", page: 1, perPage: 6, view: "grid" };
     const favorites = new Set();
     const cart = new Set();
     const productGrid = document.getElementById("productGrid");
@@ -373,7 +373,7 @@
     const searchInput = document.getElementById("searchInput");
     const toast = new bootstrap.Toast(document.getElementById("appToast"));
 
-    const formatPrice = value => `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
+    const formatPrice = value => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
     const pluralize = (number, forms) => {
       const n = Math.abs(number) % 100;
       const n1 = n % 10;
@@ -395,20 +395,20 @@
       const isFavorite = favorites.has(product.id);
       const inCart = cart.has(product.id);
       const favoriteClass = isFavorite ? " active" : "";
-      const favoriteLabel = isFavorite ? `Удалить ${product.name} из избранного` : `Добавить ${product.name} в избранное`;
-      const addContent = inCart ? `<svg class="icon"><use href="#i-check"></use></svg>Добавлено` : `<svg class="icon"><use href="#i-cart"></use></svg>В корзину`;
+      const favoriteLabel = isFavorite ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`;
+      const addContent = inCart ? `<svg class="icon"><use href="#i-check"></use></svg>Added` : `<svg class="icon"><use href="#i-cart"></use></svg>Add to cart`;
       return `<div class="col-sm-6 col-xl-4 product-column"><article class="product-card"><div class="product-media"><img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">${badge}<button class="favorite-button${favoriteClass}" type="button" data-favorite="${product.id}" aria-label="${favoriteLabel}" aria-pressed="${isFavorite}"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="product-body"><div class="product-meta"><span class="product-category">${product.category}</span><span class="product-rating"><svg class="icon"><use href="#i-star"></use></svg>${product.rating} <span>(${product.reviews})</span></span></div><h3 class="product-name">${product.name}</h3><div class="product-price"><span class="price-current">${formatPrice(product.price)}</span>${oldPrice}</div><button class="btn-brand add-button${inCart ? " added" : ""}" type="button" data-add="${product.id}" aria-pressed="${inCart}">${addContent}</button></div></article></div>`;
     }
 
     function filteredProducts() {
-      const query = state.query.trim().toLocaleLowerCase("ru");
+      const query = state.query.trim().toLowerCase();
       const result = products.filter(product => {
-        const categoryMatch = state.category === "Все" || product.category === state.category;
+        const categoryMatch = state.category === "All" || product.category === state.category;
         const brandMatch = state.brands.size === 0 || state.brands.has(product.brand);
         const priceMatch = product.price >= state.minPrice && product.price <= state.maxPrice;
         const ratingMatch = product.rating >= state.rating;
         const availabilityMatch = !state.availableOnly || product.available;
-        const searchText = `${product.name} ${product.brand} ${product.category}`.toLocaleLowerCase("ru");
+        const searchText = `${product.name} ${product.brand} ${product.category}`.toLowerCase();
         const queryMatch = !query || searchText.includes(query);
         return categoryMatch && brandMatch && priceMatch && ratingMatch && availabilityMatch && queryMatch;
       });
@@ -430,12 +430,12 @@
       }
       const previousDisabled = state.page === 1;
       const nextDisabled = state.page === totalPages;
-      let html = `<li class="page-item previous${previousDisabled ? " disabled" : ""}"><button class="page-link" type="button" data-page="${state.page - 1}" aria-label="Предыдущая страница" ${previousDisabled ? "disabled" : ""}><svg class="icon"><use href="#i-arrow"></use></svg></button></li>`;
+      let html = `<li class="page-item previous${previousDisabled ? " disabled" : ""}"><button class="page-link" type="button" data-page="${state.page - 1}" aria-label="Previous page" ${previousDisabled ? "disabled" : ""}><svg class="icon"><use href="#i-arrow"></use></svg></button></li>`;
       for (let page = 1; page <= totalPages; page += 1) {
         const active = page === state.page;
-        html += `<li class="page-item${active ? " active" : ""}"><button class="page-link" type="button" data-page="${page}" aria-label="Страница ${page}" ${active ? 'aria-current="page"' : ""}>${page}</button></li>`;
+        html += `<li class="page-item${active ? " active" : ""}"><button class="page-link" type="button" data-page="${page}" aria-label="Page ${page}" ${active ? 'aria-current="page"' : ""}>${page}</button></li>`;
       }
-      html += `<li class="page-item${nextDisabled ? " disabled" : ""}"><button class="page-link" type="button" data-page="${state.page + 1}" aria-label="Следующая страница" ${nextDisabled ? "disabled" : ""}><svg class="icon"><use href="#i-arrow"></use></svg></button></li>`;
+      html += `<li class="page-item${nextDisabled ? " disabled" : ""}"><button class="page-link" type="button" data-page="${state.page + 1}" aria-label="Next page" ${nextDisabled ? "disabled" : ""}><svg class="icon"><use href="#i-arrow"></use></svg></button></li>`;
       paginationList.innerHTML = html;
     }
 
@@ -451,9 +451,9 @@
       emptyState.classList.toggle("d-none", result.length !== 0);
       if (result.length) {
         const end = Math.min(start + state.perPage, result.length);
-        resultCount.textContent = `Показано ${start + 1}–${end} из ${result.length} ${pluralize(result.length, ["товара", "товаров", "товаров"])}`;
+        resultCount.textContent = `Showing ${start + 1}–${end} of ${result.length} ${pluralize(result.length, ["product", "products", "products"])}`;
       } else {
-        resultCount.textContent = "0 товаров";
+        resultCount.textContent = "0 products";
       }
       renderPagination(result.length ? totalPages : 0);
     }
@@ -470,8 +470,8 @@
       state.minPrice = min;
       state.maxPrice = max;
       state.page = 1;
-      const left = min / 200000 * 100;
-      const right = 100 - max / 200000 * 100;
+      const left = min / 2000 * 100;
+      const right = 100 - max / 2000 * 100;
       document.getElementById("priceFill").style.left = `${left}%`;
       document.getElementById("priceFill").style.right = `${right}%`;
       document.getElementById("priceMinValue").textContent = formatPrice(min);
@@ -482,20 +482,20 @@
     }
 
     function resetFilters() {
-      state.category = "Все";
+      state.category = "All";
       state.brands.clear();
       state.minPrice = 0;
-      state.maxPrice = 200000;
+      state.maxPrice = 2000;
       state.rating = 0;
       state.availableOnly = false;
       state.query = "";
       state.page = 1;
       searchInput.value = "";
       priceMin.value = 0;
-      priceMax.value = 200000;
+      priceMax.value = 2000;
       document.querySelectorAll(".brand-check").forEach(input => { input.checked = false; });
       document.getElementById("availableOnly").checked = false;
-      document.querySelectorAll("[data-category]").forEach(button => button.classList.toggle("active", button.dataset.category === "Все"));
+      document.querySelectorAll("[data-category]").forEach(button => button.classList.toggle("active", button.dataset.category === "All"));
       document.querySelectorAll("[data-rating]").forEach(button => button.classList.toggle("active", button.dataset.rating === "0"));
       updatePrice();
     }
@@ -543,7 +543,7 @@
       event.preventDefault();
       renderProducts();
       document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
-      showToast("Фильтры применены");
+      showToast("Filters applied");
     });
 
     productGrid.addEventListener("click", event => {
@@ -557,8 +557,8 @@
         document.getElementById("cartCount").textContent = cart.size;
         addButton.classList.add("added");
         addButton.setAttribute("aria-pressed", "true");
-        addButton.innerHTML = `<svg class="icon"><use href="#i-check"></use></svg>Добавлено`;
-        showToast(alreadyAdded ? `${product.name} уже в корзине` : `${product.name} — в корзине`);
+        addButton.innerHTML = `<svg class="icon"><use href="#i-check"></use></svg>Added`;
+        showToast(alreadyAdded ? `${product.name} is already in cart` : `${product.name} added to cart`);
       }
       if (favoriteButton) {
         const id = Number(favoriteButton.dataset.favorite);
@@ -568,7 +568,7 @@
         const active = favorites.has(id);
         favoriteButton.classList.toggle("active", active);
         favoriteButton.setAttribute("aria-pressed", active);
-        favoriteButton.setAttribute("aria-label", active ? `Удалить ${product.name} из избранного` : `Добавить ${product.name} в избранное`);
+        favoriteButton.setAttribute("aria-label", active ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`);
       }
     });
 

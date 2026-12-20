@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FORM — современный каталог техники и аксессуаров с удобными фильтрами.">
+  <title>FORM — каталог техники</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #17211b;
+      --muted: #69736c;
+      --accent: #237a57;
+      --accent-dark: #185c40;
+      --accent-soft: #e8f3ed;
+      --surface: #f4f6f2;
+      --card: #ffffff;
+      --line: #e1e7e1;
+      --dark: #14251d;
+      --shadow: 0 18px 50px rgba(23, 33, 27, .08);
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { text-decoration: none; }
+    button, input, select { font: inherit; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid rgba(225, 231, 225, .8);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner { min-height: 76px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--dark); color: #fff; font-size: 17px; }
+    .brand-dot { color: var(--accent); }
+    .main-nav { display: flex; align-items: center; gap: 26px; margin-right: auto; }
+    .main-nav a { color: var(--muted); font-size: 14px; font-weight: 600; }
+    .main-nav a:hover, .main-nav a.active { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { position: relative; width: 42px; height: 42px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--ink); transition: .2s ease; }
+    .icon-button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .cart-count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 20px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; }
+
+    .hero { padding: 54px 0 34px; }
+    .hero-card { position: relative; overflow: hidden; padding: 44px 48px; border-radius: 28px; background: var(--dark); color: #fff; }
+    .hero-card::after { content: ""; position: absolute; width: 360px; height: 360px; right: -90px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(91, 207, 154, .38), rgba(91, 207, 154, 0) 68%); }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: #a9d9c2; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-eyebrow::before { content: ""; width: 24px; height: 2px; background: #70d3a5; }
+    .hero h1 { max-width: 650px; margin: 0; font-size: clamp(32px, 4vw, 54px); font-weight: 800; letter-spacing: -.055em; line-height: 1.06; }
+    .hero p { max-width: 560px; margin: 18px 0 0; color: #b9c8bf; font-size: 15px; line-height: 1.7; }
+    .hero-stats { position: relative; z-index: 1; display: flex; gap: 34px; margin-top: 30px; }
+    .hero-stat strong { display: block; font-size: 22px; letter-spacing: -.04em; }
+    .hero-stat span { color: #9fb3a7; font-size: 12px; }
+
+    .filter-card { padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: 0 10px 30px rgba(23, 33, 27, .04); }
+    .filter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .filter-heading h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+    .text-button { padding: 0; border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 700; }
+    .text-button:hover { color: var(--accent-dark); }
+    .filter-group { padding: 20px 0; border-top: 1px solid var(--line); }
+    .filter-group:first-of-type { padding-top: 0; border-top: 0; }
+    .filter-label { display: block; margin-bottom: 13px; color: var(--ink); font-size: 13px; font-weight: 800; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-chip { padding: 8px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--muted); font-size: 12px; font-weight: 700; transition: .2s ease; }
+    .filter-chip:hover { border-color: #a9c9b8; color: var(--accent); }
+    .filter-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .chip-count { margin-left: 4px; opacity: .65; font-size: 10px; }
+
+    .price-values { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .price-value { min-width: 86px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fafbf9; color: var(--ink); font-size: 12px; font-weight: 800; text-align: center; }
+    .price-separator { color: var(--muted); font-size: 12px; }
+    .dual-range { position: relative; height: 30px; margin: 0 4px; }
+    .range-track { position: absolute; top: 13px; left: 0; right: 0; height: 5px; border-radius: 10px; background: #e3e9e3; }
+    .range-fill { position: absolute; top: 0; bottom: 0; border-radius: 10px; background: var(--accent); }
+    .dual-range input[type="range"] { position: absolute; top: 0; left: 0; width: 100%; height: 30px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; pointer-events: none; }
+    .dual-range input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: transparent; }
+    .dual-range input[type="range"]::-moz-range-track { height: 5px; background: transparent; }
+    .dual-range input[type="range"]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -6.5px; border: 3px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 3px 8px rgba(35, 122, 87, .25); appearance: none; -webkit-appearance: none; pointer-events: auto; cursor: grab; }
+    .dual-range input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border: 3px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 3px 8px rgba(35, 122, 87, .25); pointer-events: auto; cursor: grab; }
+    .dual-range input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.08); }
+    #priceMin { z-index: 3; }
+    #priceMax { z-index: 4; }
+    .range-limits { display: flex; justify-content: space-between; margin-top: 4px; color: #98a29b; font-size: 10px; }
+
+    .check-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .check-row:last-child { margin-bottom: 0; }
+    .form-check { display: flex; align-items: center; gap: 9px; min-height: auto; margin: 0; padding: 0; }
+    .form-check-input { float: none; width: 17px; height: 17px; margin: 0; border-color: #c7d1c9; cursor: pointer; }
+    .form-check-input:checked { border-color: var(--accent); background-color: var(--accent); }
+    .form-check-input:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(35, 122, 87, .12); }
+    .form-check-label { color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check-count { color: #a0aaa2; font-size: 11px; }
+    .rating-options { display: flex; gap: 7px; }
+    .rating-button { flex: 1; padding: 8px 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--muted); font-size: 11px; font-weight: 800; }
+    .rating-button span { color: #e9a23b; }
+    .rating-button.active { border-color: #e9a23b; background: #fff8eb; color: #9a6818; }
+    .form-switch { padding: 0; }
+    .form-switch .form-check-input { width: 36px; height: 20px; margin-left: 0; }
+    .filter-actions { display: grid; gap: 9px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .btn-brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--accent); border-radius: 13px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; transition: .2s ease; }
+    .btn-brand:hover, .btn-brand:focus { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; transform: translateY(-1px); }
+    .btn-outline-brand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; transition: .2s ease; }
+    .btn-outline-brand:hover { border-color: var(--accent); color: var(--accent); }
+
+    .catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .catalog-title h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.045em; }
+    .catalog-title p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .sort-control { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .form-select { min-width: 180px; border-color: var(--line); border-radius: 12px; color: var(--ink); font-size: 12px; font-weight: 700; box-shadow: none; }
+    .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem rgba(35, 122, 87, .1); }
+
+    .product-card { height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--card); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .product-card:hover { transform: translateY(-5px); border-color: #cbd9cf; box-shadow: var(--shadow); }
+    .product-media { position: relative; overflow: hidden; aspect-ratio: 1 / .82; background: #edf0eb; }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .product-card:hover .product-media img { transform: scale(1.045); }
+    .product-badge { position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 9px; background: rgba(20, 37, 29, .92); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; backdrop-filter: blur(8px); }
+    .product-badge.sale { background: #fff1df; color: #a15c13; }
+    .favorite-button { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .92); color: var(--ink); box-shadow: 0 5px 15px rgba(23, 33, 27, .08); transition: .2s ease; }
+    .favorite-button:hover, .favorite-button.active { color: #d55463; transform: scale(1.06); }
+    .favorite-button.active .icon { fill: currentColor; }
+    .product-body { padding: 18px; }
+    .product-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .product-category { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .product-rating { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .product-rating .icon { width: 14px; height: 14px; fill: #e9a23b; stroke: #e9a23b; }
+    .product-name { min-height: 44px; margin: 0 0 14px; color: var(--ink); font-size: 15px; font-weight: 800; letter-spacing: -.025em; line-height: 1.45; }
+    .product-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .price-current { font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
+    .price-old { color: #9ba59e; font-size: 12px; text-decoration: line-through; }
+    .add-button { width: 100%; min-height: 42px; }
+    .add-button.added { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .empty-state { padding: 70px 20px; border: 1px dashed #cbd5cd; border-radius: 22px; background: #fff; text-align: center; }
+    .empty-state .icon { width: 34px; height: 34px; margin-bottom: 14px; color: var(--accent); }
+    .empty-state h3 { font-size: 20px; font-weight: 800; }
+    .empty-state p { color: var(--muted); font-size: 13px; }
+
+    .site-footer { margin-top: 60px; padding: 28px 0; border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 12px; }
+    .footer-inner .brand { font-size: 18px; }
+    .footer-inner .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 14px; }
+    .toast-container { z-index: 1090; }
+    .app-toast { border: 0; border-radius: 15px; background: var(--dark); color: #fff; box-shadow: var(--shadow); }
+    .app-toast .toast-body { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+    .app-toast .icon { color: #83d9ae; }
+
+    @media (max-width: 991.98px) {
+      .main-nav { display: none; }
+      .header-inner { justify-content: space-between; }
+      .hero { padding-top: 30px; }
+      .hero-card { padding: 34px 28px; }
+      .filter-card { margin-bottom: 4px; }
+    }
+
+    @media (max-width: 575.98px) {
+      .header-inner { min-height: 68px; }
+      .hero-card { padding: 28px 22px; border-radius: 22px; }
+      .hero-stats { gap: 20px; }
+      .hero-stat strong { font-size: 19px; }
+      .catalog-toolbar { align-items: flex-start; flex-direction: column; }
+      .sort-control, .form-select { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 8H6"></path></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"></path></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="FORM — на главную"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="active" href="#catalog">Каталог</a>
+        <a href="#catalog">Новинки</a>
+        <a href="#catalog">Подборки</a>
+        <a href="#footer">О нас</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Поиск" id="searchToggle"><svg class="icon"><use href="#i-search"></use></svg></button>
+        <button class="icon-button" type="button" aria-label="Корзина"><svg class="icon"><use href="#i-cart"></use></svg><span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-eyebrow">Новая коллекция 2026</div>
+          <h1>Технологии для твоего ритма жизни</h1>
+          <p>Отбираем функциональные устройства, которые работают красиво, служат долго и гармонично вписываются в повседневность.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>120+</strong><span>товаров в каталоге</span></div>
+            <div class="hero-stat"><strong>4.9</strong><span>средняя оценка</span></div>
+            <div class="hero-stat"><strong>24 ч</strong><span>доставка по городу</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pb-4" id="catalog">
+      <div class="row g-4">
+        <aside class="col-lg-3">
+          <button class="btn-outline-brand w-100 mb-3 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel" aria-expanded="false" aria-controls="filtersPanel"><svg class="icon"><use href="#i-sliders"></use></svg>Фильтры</button>
+          <div class="collapse d-lg-block" id="filtersPanel">
+            <form class="filter-card" id="filtersForm">
+              <div class="filter-heading"><h2>Фильтры</h2><button class="text-button" type="button" id="resetFilters">Сбросить</button></div>
+              <div class="filter-group">
+                <span class="filter-label">Категория</span>
+                <div class="filter-chips" id="categoryFilters">
+                  <button class="filter-chip active" type="button" data-category="Все">Все <span class="chip-count">10</span></button>
+                  <button class="filter-chip" type="button" data-category="Аудио">Аудио <span class="chip-count">3</span></button>
+                  <button class="filter-chip" type="button" data-category="Wearables">Wearables <span class="chip-count">2</span></button>
+                  <button class="filter-chip" type="button" data-category="Фото">Фото <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Аксессуары">Аксессуары <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Умный дом">Умный дом <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Смартфоны">Смартфоны <span class="chip-count">1</span></button>
+                  <button class="filter-chip" type="button" data-category="Ноутбуки">Ноутбуки <span class="chip-count">1</span></button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">Цена, ₽</span>
+                <div class="price-values"><output class="price-value" id="priceMinValue" for="priceMin">0 ₽</output><span class="price-separator">—</span><output class="price-value" id="priceMaxValue" for="priceMax">200 000 ₽</output></div>
+                <div class="dual-range" id="priceRange">
+                  <div class="range-track"><div class="range-fill" id="priceFill"></div></div>
+                  <input type="range" id="priceMin" min="0" max="200000" step="1000" value="0" aria-label="Минимальная цена">
+                  <input type="range" id="priceMax" min="0" max="200000" step="1000" value="200000" aria-label="Максимальная цена">
+                </div>
+                <div class="range-limits"><span>0 ₽</span><span>200 000 ₽</span></div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">Бренд</span>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandSony" value="Sony"><label class="form-check-label" for="brandSony">Sony</label></div><span class="check-count">2</span></div>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandApple" value="Apple"><label class="form-check-label" for="brandApple">Apple</label></div><span class="check-count">3</span></div>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandSamsung" value="Samsung"><label class="form-check-label" for="brandSamsung">Samsung</label></div><span class="check-count">2</span></div>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandJbl" value="JBL"><label class="form-check-label" for="brandJbl">JBL</label></div><span class="check-count">1</span></div>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandLogitech" value="Logitech"><label class="form-check-label" for="brandLogitech">Logitech</label></div><span class="check-count">1</span></div>
+                <div class="check-row"><div class="form-check"><input class="form-check-input brand-check" type="checkbox" id="brandPhilips" value="Philips"><label class="form-check-label" for="brandPhilips">Philips</label></div><span class="check-count">1</span></div>
+              </div>
+              <div class="filter-group">
+                <span class="filter-label">Рейтинг</span>
+                <div class="rating-options" id="ratingFilters">
+                  <button class="rating-button active" type="button" data-rating="0">Все</button>
+                  <button class="rating-button" type="button" data-rating="4.5"><span>★</span> 4.5+</button>
+                  <button class="rating-button" type="button" data-rating="4.8"><span>★</span> 4.8+</button>
+                </div>
+              </div>
+              <div class="filter-group">
+                <div class="check-row"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="availableOnly"><label class="form-check-label" for="availableOnly">Только в наличии</label></div></div>
+              </div>
+              <div class="filter-actions"><button class="btn-brand" type="submit">Показать товары<svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+            </form>
+          </div>
+        </aside>
+
+        <section class="col-lg-9" aria-label="Каталог товаров">
+          <div class="catalog-toolbar">
+            <div class="catalog-title"><h2>Все товары</h2><p id="resultCount">10 товаров</p></div>
+            <label class="sort-control">Сортировка<select class="form-select" id="sortProducts" aria-label="Сортировка товаров"><option value="popular">По популярности</option><option value="priceAsc">Сначала дешёвые</option><option value="priceDesc">Сначала дорогие</option><option value="rating">По рейтингу</option></select></label>
+          </div>
+          <div class="row g-4" id="productGrid"></div>
+          <div class="empty-state d-none" id="emptyState"><svg class="icon"><use href="#i-search"></use></svg><h3>Ничего не найдено</h3><p>Попробуйте изменить параметры фильтра.</p><button class="btn-outline-brand" type="button" id="emptyReset">Сбросить фильтры</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">F</span><span>FORM<span class="brand-dot">.</span></span></a><span>© 2026 FORM. Технологии с заботой о деталях.</span><span>Доставка · Гарантия · Поддержка</span></div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast app-toast" id="appToast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"><svg class="icon"><use href="#i-check"></use></svg><span id="toastText">Товар добавлен в корзину</span></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const products = [
+      { id: 1, name: "Sony WH-1000XM5", category: "Аудио", brand: "Sony", price: 29990, oldPrice: 34990, rating: 4.9, reviews: 128, badge: "Хит", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85", available: true, popularity: 100 },
+      { id: 2, name: "Apple Watch Series 9", category: "Wearables", brand: "Apple", price: 32990, oldPrice: null, rating: 4.8, reviews: 94, badge: "Новинка", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85", available: true, popularity: 96 },
+      { id: 3, name: "JBL Flip 6", category: "Аудио", brand: "JBL", price: 8990, oldPrice: 10990, rating: 4.7, reviews: 211, badge: "Sale", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85", available: true, popularity: 92 },
+      { id: 4, name: "Sony Alpha 7 IV", category: "Фото", brand: "Sony", price: 189990, oldPrice: null, rating: 4.9, reviews: 46, badge: "Про", image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=85", available: true, popularity: 88 },
+      { id: 5, name: "Logitech MX Keys", category: "Аксессуары", brand: "Logitech", price: 7490, oldPrice: null, rating: 4.8, reviews: 73, badge: null, image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85", available: true, popularity: 84 },
+      { id: 6, name: "Philips Hue Go", category: "Умный дом", brand: "Philips", price: 5490, oldPrice: 6290, rating: 4.6, reviews: 52, badge: "Sale", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85", available: false, popularity: 76 },
+      { id: 7, name: "Samsung Galaxy S24", category: "Смартфоны", brand: "Samsung", price: 79990, oldPrice: null, rating: 4.7, reviews: 117, badge: "Новинка", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85", available: true, popularity: 90 },
+      { id: 8, name: "MacBook Air 13 M3", category: "Ноутбуки", brand: "Apple", price: 119990, oldPrice: 129990, rating: 4.9, reviews: 65, badge: "Хит", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85", available: true, popularity: 98 },
+      { id: 9, name: "AirPods Pro 2", category: "Аудио", brand: "Apple", price: 24990, oldPrice: null, rating: 4.8, reviews: 184, badge: null, image: "https://images.unsplash.com/photo-1590658318091-8e4f1e6b7f4f?auto=format&fit=crop&w=900&q=85", available: true, popularity: 94 },
+      { id: 10, name: "Galaxy Watch 6", category: "Wearables", brand: "Samsung", price: 21990, oldPrice: 24990, rating: 4.5, reviews: 38, badge: "Sale", image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=85", available: false, popularity: 72 }
+    ];
+
+    const state = { category: "Все", brands: new Set(), minPrice: 0, maxPrice: 200000, rating: 0, availableOnly: false, sort: "popular" };
+    const favorites = new Set();
+    let cartItems = 0;
+    const productGrid = document.getElementById("productGrid");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const priceMin = document.getElementById("priceMin");
+    const priceMax = document.getElementById("priceMax");
+    const toast = new bootstrap.Toast(document.getElementById("appToast"));
+
+    const formatPrice = value => `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
+    const pluralize = (number, forms) => {
+      const n = Math.abs(number) % 100;
+      const n1 = n % 10;
+      if (n > 10 && n < 20) return forms[2];
+      if (n1 > 1 && n1 < 5) return forms[1];
+      if (n1 === 1) return forms[0];
+      return forms[2];
+    };
+
+    function showToast(message) {
+      document.getElementById("toastText").textContent = message;
+      toast.show();
+    }
+
+    function productCard(product) {
+      const badgeClass = product.badge === "Sale" ? " sale" : "";
+      const badge = product.badge ? `<span class="product-badge${badgeClass}">${product.badge}</span>` : "";
+      const oldPrice = product.oldPrice ? `<span class="price-old">${formatPrice(product.oldPrice)}</span>` : "";
+      const favoriteClass = favorites.has(product.id) ? " active" : "";
+      return `<div class="col-sm-6 col-xl-4"><article class="product-card"><div class="product-media"><img src="${product.image}" alt="${product.name}" loading="lazy">${badge}<button class="favorite-button${favoriteClass}" type="button" data-favorite="${product.id}" aria-label="Добавить ${product.name} в избранное" aria-pressed="${favorites.has(product.id)}"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="product-body"><div class="product-meta"><span class="product-category">${product.category}</span><span class="product-rating"><svg class="icon"><use href="#i-star"></use></svg>${product.rating} <span>(${product.reviews})</span></span></div><h3 class="product-name">${product.name}</h3><div class="product-price"><span class="price-current">${formatPrice(product.price)}</span>${oldPrice}</div><button class="btn-brand add-button" type="button" data-add="${product.id}"><svg class="icon"><use href="#i-cart"></use></svg>В корзину</button></div></article></div>`;
+    }
+
+    function filteredProducts() {
+      const result = products.filter(product => {
+        const categoryMatch = state.category === "Все" || product.category === state.category;
+        const brandMatch = state.brands.size === 0 || state.brands.has(product.brand);
+        const priceMatch = product.price >= state.minPrice && product.price <= state.maxPrice;
+        const ratingMatch = product.rating >= state.rating;
+        const availabilityMatch = !state.availableOnly || product.available;
+        return categoryMatch && brandMatch && priceMatch && ratingMatch && availabilityMatch;
+      });
+      return result.sort((a, b) => {
+        if (state.sort === "priceAsc") return a.price - b.price;
+        if (state.sort === "priceDesc") return b.price - a.price;
+        if (state.sort === "rating") return b.rating - a.rating;
+        return b.popularity - a.popularity;
+      });
+    }
+
+    function renderProducts() {
+      const result = filteredProducts();
+      productGrid.innerHTML = result.map(productCard).join("");
+      productGrid.classList.toggle("d-none", result.length === 0);
+      emptyState.classList.toggle("d-none", result.length !== 0);
+      resultCount.textContent = `${result.length} ${pluralize(result.length, ["товар", "товара", "товаров"])}`;
+    }
+
+    function updatePrice() {
+      const step = Number(priceMin.step);
+      let min = Number(priceMin.value);
+      let max = Number(priceMax.value);
+      if (min > max - step) {
+        if (document.activeElement === priceMin) min = max - step;
+        else max = min + step;
+        priceMin.value = min;
+        priceMax.value = max;
+      }
+      state.minPrice = min;
+      state.maxPrice = max;
+      const left = min / 200000 * 100;
+      const right = 100 - max / 200000 * 100;
+      document.getElementById("priceFill").style.left = `${left}%`;
+      document.getElementById("priceFill").style.right = `${right}%`;
+      document.getElementById("priceMinValue").textContent = formatPrice(min);
+      document.getElementById("priceMaxValue").textContent = formatPrice(max);
+      priceMin.setAttribute("aria-valuetext", formatPrice(min));
+      priceMax.setAttribute("aria-valuetext", formatPrice(max));
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = "Все";
+      state.brands.clear();
+      state.minPrice = 0;
+      state.maxPrice = 200000;
+      state.rating = 0;
+      state.availableOnly = false;
+      priceMin.value = 0;
+      priceMax.value = 200000;
+      document.querySelectorAll(".brand-check").forEach(input => { input.checked = false; });
+      document.getElementById("availableOnly").checked = false;
+      document.querySelectorAll("[data-category]").forEach(button => button.classList.toggle("active", button.dataset.category === "Все"));
+      document.querySelectorAll("[data-rating]").forEach(button => button.classList.toggle("active", button.dataset.rating === "0"));
+      updatePrice();
+    }
+
+    document.getElementById("categoryFilters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      document.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item === button));
+      renderProducts();
+    });
+
+    document.querySelectorAll(".brand-check").forEach(input => input.addEventListener("change", () => {
+      if (input.checked) state.brands.add(input.value);
+      else state.brands.delete(input.value);
+      renderProducts();
+    }));
+
+    document.getElementById("ratingFilters").addEventListener("click", event => {
+      const button = event.target.closest("[data-rating]");
+      if (!button) return;
+      state.rating = Number(button.dataset.rating);
+      document.querySelectorAll("[data-rating]").forEach(item => item.classList.toggle("active", item === button));
+      renderProducts();
+    });
+
+    priceMin.addEventListener("input", updatePrice);
+    priceMax.addEventListener("input", updatePrice);
+    document.getElementById("availableOnly").addEventListener("change", event => {
+      state.availableOnly = event.target.checked;
+      renderProducts();
+    });
+    document.getElementById("sortProducts").addEventListener("change", event => {
+      state.sort = event.target.value;
+      renderProducts();
+    });
+    document.getElementById("resetFilters").addEventListener("click", resetFilters);
+    document.getElementById("emptyReset").addEventListener("click", resetFilters);
+    document.getElementById("filtersForm").addEventListener("submit", event => {
+      event.preventDefault();
+      renderProducts();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("Фильтры применены");
+    });
+
+    productGrid.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (addButton) {
+        const product = products.find(item => item.id === Number(addButton.dataset.add));
+        cartItems += 1;
+        document.getElementById("cartCount").textContent = cartItems;
+        addButton.classList.add("added");
+        addButton.innerHTML = `<svg class="icon"><use href="#i-check"></use></svg>Добавлено`;
+        showToast(`${product.name} — в корзине`);
+      }
+      if (favoriteButton) {
+        const id = Number(favoriteButton.dataset.favorite);
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        const active = favorites.has(id);
+        favoriteButton.classList.toggle("active", active);
+        favoriteButton.setAttribute("aria-pressed", active);
+      }
+    });
+
+    document.getElementById("searchToggle").addEventListener("click", () => showToast("Поиск появится в следующей версии"));
+    updatePrice();
+  </script>
+</body>
+</html>

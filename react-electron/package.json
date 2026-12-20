@@ -14,7 +14,7 @@
     "appId": "com.form.store",
     "productName": "FORM Store",
     "directories": {
-      "output": "release"
+      "output": "winexe"
     },
     "files": [
       "dist/**/*",
@@ -22,9 +22,9 @@
     ],
     "win": {
       "target": [
-        "nsis"
+        "portable"
       ],
-      "artifactName": "FORM-Store-Setup-${version}.${ext}"
+      "artifactName": "FORM-Store.${ext}"
     }
   },
   "dependencies": {

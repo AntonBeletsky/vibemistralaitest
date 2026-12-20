@@ -24,7 +24,7 @@ npm run build
 npm run dist
 ```
 
-Or double-click `build.bat` on Windows. The React build is written to `dist/`. The Windows executable and NSIS installer are written to `release/`.
+Or double-click `build.bat` or `buid-windows.exe.bat` on Windows. The React build is written to `dist/`. A portable Windows executable is written to `winexe/FORM-Store.exe`; no installer is required.
 
 ## Architecture
 
